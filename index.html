@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNOVA STORE — Texnika do‘koni</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">TECHNOVA<span>.</span></a>
+    <nav>
+      <a href="#home">Bosh sahifa</a>
+      <a href="#categories">Kategoriyalar</a>
+      <a href="#products">Mahsulotlar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeBtn" aria-label="Mavzuni almashtirish">☾</button>
+      <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YANGI TEXNOLOGIYALAR OLAMI</span>
+        <h1>Kelajak texnologiyasi <span>shu yerdan boshlanadi.</span></h1>
+        <p>Kompyuterlar, klaviaturalar, sichqonchalar va boshqa zamonaviy texnikalarni bizdan toping.</p>
+        <a class="primary-btn" href="#products">Xarid qilish <span>→</span></a>
+        <div class="hero-stats">
+          <div><strong>100+</strong><small>Mahsulot</small></div>
+          <div><strong>20+</strong><small>Kategoriya</small></div>
+          <div><strong>24/7</strong><small>Qo‘llab-quvvatlash</small></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1000" alt="Noutbuk">
+        <div class="floating-card">⚡ Premium texnika</div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow">BIZNING TANLOV</span><h2>Kategoriyalar</h2></div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div><span class="eyebrow">ENG YAXSHI TANLOV</span><h2>Bizning mahsulotlar</h2></div>
+        <span class="product-total" id="productTotal"></span>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Mahsulot qidirish...">
+        <select id="categoryFilter"><option value="all">Barcha kategoriyalar</option></select>
+        <select id="sortFilter">
+          <option value="default">Saralash</option>
+          <option value="cheap">Arzonidan</option>
+          <option value="expensive">Qimmatidan</option>
+          <option value="name">Nomi bo‘yicha</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Mahsulot topilmadi.</p>
+    </section>
+
+    <section class="promo">
+      <div>
+        <span class="eyebrow">MAXSUS TAKLIF</span>
+        <h2>Texnologiyani yangilash vaqti keldi!</h2>
+        <p>O‘zingizga mos texnikani tanlang va yangi imkoniyatlarni kashf eting.</p>
+        <a href="#products" class="primary-btn">Mahsulotlarni ko‘rish →</a>
+      </div>
+      <div class="promo-icon">⌨️</div>
+    </section>
+
+    <section class="section benefits">
+      <div class="benefit"><span>🚚</span><h3>Tez yetkazib berish</h3><p>Buyurtmangizni imkon qadar tez yetkazamiz.</p></div>
+      <div class="benefit"><span>🛡️</span><h3>Kafolat</h3><p>Mahsulotlar uchun kafolat va yordam.</p></div>
+      <div class="benefit"><span>💬</span><h3>Yordam xizmati</h3><p>Savollaringizga javob berishga tayyormiz.</p></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <a class="logo" href="#">TECHNOVA<span>.</span></a>
+    <p>Zamonaviy texnologiyalar — bir joyda.</p>
+    <p>© 2026 TECHNOVA STORE. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-heading"><h2>Savat</h2><button id="closeCart">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="cart-total">Jami: <strong id="cartTotal">0 so‘m</strong></div>
+      <button class="primary-btn full-btn" id="checkoutBtn">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="productModal">
+    <button class="modal-close" id="closeProduct">✕</button>
+    <div id="productDetails"></div>
+  </div>
+
+  <div class="modal checkout-modal" id="checkoutModal">
+    <button class="modal-close" id="closeCheckout">✕</button>
+    <h2>Buyurtmani rasmiylashtirish</h2>
+    <form id="checkoutForm">
+      <label>Ismingiz</label>
+      <input name="name" required placeholder="Ismingizni kiriting">
+      <label>Telefon raqamingiz</label>
+      <input name="phone" required type="tel" placeholder="+998 90 123 45 67">
+      <label>Manzil</label>
+      <textarea name="address" required placeholder="Yetkazib berish manzili"></textarea>
+      <button class="primary-btn full-btn" type="submit">Buyurtmani yuborish</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
